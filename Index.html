@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Possession Analysis</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: #2a5298;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+            min-height: 70vh;
+        }
+        
+        /* Home Page Styles */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .hero h2 {
+            color: #1e3c72;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: #555;
+        }
+        
+        .visualization-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .viz-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+        }
+        
+        .viz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .viz-card h3 {
+            color: #1e3c72;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .viz-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .viz-preview {
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            height: 200px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .viz-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .viz-card:hover .viz-preview img {
+            transform: scale(1.05);
+        }
+        
+        .viz-preview-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30, 60, 114, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: white;
+            font-weight: 500;
+        }
+        
+        .viz-card:hover .viz-preview-overlay {
+            opacity: 1;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #2a5298;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            margin-top: 0.5rem;
+        }
+        
+        .btn:hover {
+            background-color: #1e3c72;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav a {
+                padding: 0.8rem 1rem;
+                text-align: center;
+            }
+            
+            .hero {
+                padding: 2rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .visualization-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .viz-preview {
+                height: 180px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .viz-preview {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Football Possession Analysis</h1>
+            <p>Exploring the relationship between possession statistics and team performance across multiple seasons</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="possession-points.html">Possession vs Points</a></li>
+                <li><a href="possession-efficiency.html">Possession Efficiency</a></li>
+                <li><a href="possession-pyramid.html">Possession Pyramid</a></li>
+                <li><a href="goals-possession.html">Goals vs Possession</a></li>
+                <li><a href="defensive-possession.html">Defensive Solidarity</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="hero">
+            <h2>Football Possession Analysis Dashboard</h2>
+            <p>This interactive dashboard explores the relationship between ball possession and various performance metrics in football. See these interactive visualizations to understand how possession impacts points, goals, defensive performance, and overall team success.</p>
+            
+            <div class="visualization-grid">
+                <a href="possession-points.html" class="viz-card">
+                    <div class="viz-preview">
+                        <img src="https://public.tableau.com/static/images/Po/PossessionvsPointsAnalysisbySeason/Sheet1/1.png" alt="Possession vs Points Analysis Preview">
+                        <div class="viz-preview-overlay">Click to View Interactive Chart</div>
+                    </div>
+                    <h3>Possession vs Points Analysis</h3>
+                    <p>Examine the correlation between ball possession percentage and points earned across different seasons.</p>
+                    <span class="btn">View Visualization</span>
+                </a>
+                
+                <a href="possession-efficiency.html" class="viz-card">
+                    <div class="viz-preview">
+                        <img src="https://public.tableau.com/static/images/Po/PossessionEfficiencyAreTeamsGettingValuefromTheirPossession/Sheet4/1.png" alt="Possession Efficiency Preview">
+                        <div class="viz-preview-overlay">Click to View Interactive Chart</div>
+                    </div>
+                    <h3>Possession Efficiency</h3>
+                    <p>Evaluate how effectively teams convert possession into results and scoring opportunities.</p>
+                    <span class="btn">View Visualization</span>
+                </a>
+                
+                <a href="possession-pyramid.html" class="viz-card">
+                    <div class="viz-preview">
+                        <img src="https://public.tableau.com/static/images/Po/PossessionPyramidDoesPossessionPredictSuccess/Sheet5/1.png" alt="Possession Pyramid Preview">
+                        <div class="viz-preview-overlay">Click to View Interactive Chart</div>
+                    </div>
+                    <h3>Possession Pyramid</h3>
+                    <p>Explore whether higher possession percentages correlate with better league positions and overall success.</p>
+                    <span class="btn">View Visualization</span>
+                </a>
+                
+                <a href="goals-possession.html" class="viz-card">
+                    <div class="viz-preview">
+                        <img src="https://public.tableau.com/static/images/Go/GoalProductionvsPossessionDoesHigherPossessionResultinMoreGoals/Sheet2/1.png" alt="Goals vs Possession Preview">
+                        <div class="viz-preview-overlay">Click to View Interactive Chart</div>
+                    </div>
+                    <h3>Goals vs Possession</h3>
+                    <p>Investigate the relationship between possession percentage and goal-scoring output across teams.</p>
+                    <span class="btn">View Visualization</span>
+                </a>
+                
+                <a href="defensive-possession.html" class="viz-card">
+                    <div class="viz-preview">
+                        <img src="https://public.tableau.com/static/images/Po/PossessionvsDefensiveSolidarity/Sheet3/1.png" alt="Defensive Solidarity Preview">
+                        <div class="viz-preview-overlay">Click to View Interactive Chart</div>
+                    </div>
+                    <h3>Defensive Solidarity</h3>
+                    <p>Analyze if there is a correlation between possession and defensive solidarity.</p>
+                    <span class="btn">View Visualization</span>
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Football Possession Analysis | CSCE 567 Final Project</p>
+        </div>
+    </footer>
+</body>
+</html>

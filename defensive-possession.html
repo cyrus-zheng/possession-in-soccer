@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defensive Solidarity | Football Possession Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: #2a5298;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        main {
+            padding: 2rem 0;
+            min-height: 70vh;
+        }
+        
+        .viz-page {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+        }
+        
+        .viz-page h2 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .viz-page p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .viz-container {
+            margin-top: 1.5rem;
+            border: 1px solid #eaeaea;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background-color: #2a5298;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            margin-top: 1.5rem;
+        }
+        
+        .back-btn:hover {
+            background-color: #1e3c72;
+        }
+        
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav a {
+                padding: 0.8rem 1rem;
+                text-align: center;
+            }
+            
+            .viz-page {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Football Possession Analysis</h1>
+            <p>Exploring the relationship between possession statistics and team performance across multiple seasons</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="possession-points.html">Possession vs Points</a></li>
+                <li><a href="possession-efficiency.html">Possession Efficiency</a></li>
+                <li><a href="possession-pyramid.html">Possession Pyramid</a></li>
+                <li><a href="goals-possession.html">Goals vs Possession</a></li>
+                <li><a href="defensive-possession.html" class="active">Defensive Solidarity</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="viz-page">
+            <h2>Possession vs Defensive Solidarity</h2>
+            <p>This visualization examines how possession statistics relate to defensive performance. The chart evaluates a team's defensive efficiency by using the formula <strong>Goals Against</strong> divided by <strong>Possession %</strong>.</p>
+            <p>To explore this visualization, each circle represents a team's performance. Each circle's size is dependent on a team's defensive efficiency, a smaller circle meaning a more effective defense while a bigger circle means a less effective defense. Hover over a circle to see a team's average goals conceded, average possession %, and defensive efficiency ratio. Filter through each season to see patterns. </p>
+            <div class="viz-container">
+                <div class='tableauPlaceholder' id='viz1764544326111' style='position: relative'>
+                    <noscript>
+                        <a href='#'>
+                            <img alt='Possession vs Defensive Solidarity ' src='https://public.tableau.com/static/images/Po/PossessionvsDefensiveSolidarity/Sheet3/1_rss.png' style='border: none' />
+                        </a>
+                    </noscript>
+                    <object class='tableauViz' style='display:none;'>
+                        <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> 
+                        <param name='embed_code_version' value='3' /> 
+                        <param name='site_root' value='' />
+                        <param name='name' value='PossessionvsDefensiveSolidarity/Sheet3' />
+                        <param name='tabs' value='no' />
+                        <param name='toolbar' value='yes' />
+                        <param name='static_image' value='https://public.tableau.com/static/images/Po/PossessionvsDefensiveSolidarity/Sheet3/1.png' /> 
+                        <param name='animate_transition' value='yes' />
+                        <param name='display_static_image' value='yes' />
+                        <param name='display_spinner' value='yes' />
+                        <param name='display_overlay' value='yes' />
+                        <param name='display_count' value='yes' />
+                        <param name='language' value='en-US' />
+                        <param name='filter' value='publish=yes' />
+                    </object>
+                </div>
+                <script type='text/javascript'>
+                    var divElement = document.getElementById('viz1764544326111');
+                    var vizElement = divElement.getElementsByTagName('object')[0];
+                    vizElement.style.width='100%';
+                    vizElement.style.height=(divElement.offsetWidth*0.75)+'px';
+                    var scriptElement = document.createElement('script');
+                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+                </script>
+            </div>
+            
+            <h3 style="margin-top: 2rem;">Key Insights</h3>
+            <p>This visualization shows us the following about the relationship between defensive solidarity and possession:</p>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: #555;">
+                <li>High Possession Teams Generally Have Better Defensive Efficiency</li>
+                <p>- Teams with higher possession % tend to cluster in the lower defensive efficiency zone, meaning they concede fewer goals.</p>
+                <li>Low Possession Teams Face Defensive Challenges</li>
+                <p>- Teams with lower possession % show more variation in defensive efficiency, indicating that they concede more goals relative to their limited time with the ball.</p>
+                <li>Possession Can Provide Defensive Solidarity, But Not Fully</li>
+                <p>- While high possession is shown to have better defensive efficiency, there are some possession dominant teams that show moderate defensive efficiency. On the contrast, there are some teams that have moderate possession % that have better defensive efficiency because they can balance possession with organized defensive structures.</p>
+            </ul>
+            
+            <a href="index.html" class="back-btn">← Back to Home</a>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Football Possession Analysis | CSCE 567 Final Project</p>
+        </div>
+    </footer>
+</body>
+</html>

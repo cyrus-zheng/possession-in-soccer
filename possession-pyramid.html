@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Possession Pyramid | Football Possession Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: #2a5298;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        main {
+            padding: 2rem 0;
+            min-height: 70vh;
+        }
+        
+        .viz-page {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+        }
+        
+        .viz-page h2 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .viz-page p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .viz-container {
+            margin-top: 1.5rem;
+            border: 1px solid #eaeaea;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background-color: #2a5298;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            margin-top: 1.5rem;
+        }
+        
+        .back-btn:hover {
+            background-color: #1e3c72;
+        }
+        
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav a {
+                padding: 0.8rem 1rem;
+                text-align: center;
+            }
+            
+            .viz-page {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Football Possession Analysis</h1>
+            <p>Exploring the relationship between possession statistics and team performance across multiple seasons</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="possession-points.html">Possession vs Points</a></li>
+                <li><a href="possession-efficiency.html">Possession Efficiency</a></li>
+                <li><a href="possession-pyramid.html" class="active">Possession Pyramid</a></li>
+                <li><a href="goals-possession.html">Goals vs Possession</a></li>
+                <li><a href="defensive-possession.html">Defensive Solidarity</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="viz-page">
+            <h2>Possession Pyramid: Does Possession Predict Success?</h2>
+            <p>This pyramid visualization explores whether higher possession percentages correlate with better league positions and overall team success. The pyramid structure helps visualize the distribution of teams based on their possession statistics and how this relates to their final league standings.</p>
+            <p>To explore this visualization, the chart categorizes all teams into three <strong>Possession Tiers (High, Medium, Low)</strong> and four <strong>Position Tiers (1st-4th Place, 5th-7th Place, 8th-17th Place, and 18th-20th Place).</strong> Each bar segment represents the percentage of teams from a specific <strong>Posssession Tier</strong> that finished in a given <strong>Position Tier</strong>.</p>
+            
+            <div class="viz-container">
+                <div class='tableauPlaceholder' id='viz1764544300201' style='position: relative'>
+                    <noscript>
+                        <a href='#'>
+                            <img alt='Possession Pyramid: Does Possession Predict Success? ' src='https://public.tableau.com/static/images/Po/PossessionPyramidDoesPossessionPredictSuccess/Sheet5/1_rss.png' style='border: none' />
+                        </a>
+                    </noscript>
+                    <object class='tableauViz' style='display:none;'>
+                        <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> 
+                        <param name='embed_code_version' value='3' /> 
+                        <param name='site_root' value='' />
+                        <param name='name' value='PossessionPyramidDoesPossessionPredictSuccess/Sheet5' />
+                        <param name='tabs' value='no' />
+                        <param name='toolbar' value='yes' />
+                        <param name='static_image' value='https://public.tableau.com/static/images/Po/PossessionPyramidDoesPossessionPredictSuccess/Sheet5/1.png' /> 
+                        <param name='animate_transition' value='yes' />
+                        <param name='display_static_image' value='yes' />
+                        <param name='display_spinner' value='yes' />
+                        <param name='display_overlay' value='yes' />
+                        <param name='display_count' value='yes' />
+                        <param name='language' value='en-US' />
+                        <param name='filter' value='publish=yes' />
+                    </object>
+                </div>
+                <script type='text/javascript'>
+                    var divElement = document.getElementById('viz1764544300201');
+                    var vizElement = divElement.getElementsByTagName('object')[0];
+                    vizElement.style.width='100%';
+                    vizElement.style.height=(divElement.offsetWidth*0.75)+'px';
+                    var scriptElement = document.createElement('script');
+                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+                </script>
+            </div>
+            
+            <h3 style="margin-top: 2rem;">Key Insights</h3>
+            <p>The pyramid structure reveals important hierarchical patterns:</p>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: #555;">
+                <li>Elite Teams for Possession</li>
+                <p>- Teams in the High Possession tier are concentrated in the 1st-4th position tier. This indicates that it is rare for a team to win the league or finish in these positions without dominating possession. </p>
+                <li>Volatile Medium Possessin Teams</li>
+                <p>- The Medium Possession tier contains many teams from all position tiers. This shows that a majority of the teams have other factors that influence where they finish on the table as opposed to relying on possession percentage alone.</p>
+                <li>Low Possession is Dangerous</li>
+                <p>Teams in the Low Possession tier are entirely absent in the top 7 places. They are heavily concentrated in the bottom half of the table (8th-17th place) and make up the majority of the bottom table (18th-20th place). This shows that having low possession can result in lower table finishes.</p>
+                <li>Possession Showcases Extremes, Not The Middle</li>
+                <p>- While possession can help predict help predict success at the very top and failure at the very bottom, it is a poor predictor for teams that finish in the middle of the table (5th-17th). This shows that multiple tactical styles can achieve similar mid-table outcomes. </p>
+            </ul>
+            
+            <a href="index.html" class="back-btn">← Back to Home</a>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Football Possession Analysis | CSCE 567 Final Project</p>
+        </div>
+    </footer>
+</body>
+</html>
